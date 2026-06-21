@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>德州扑克 · 信息卡片 · 日常参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f6fb;
+            color: #1f2a36;
+            line-height: 1.6;
+            padding: 1.2rem 1rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1120px;
+            width: 100%;
+        }
+
+        /* 主视觉 —— 网格感 + 蓝绿点缀 */
+        .hero-area {
+            background: linear-gradient(135deg, #e3f0f0 0%, #ccdde5 100%);
+            border-radius: 2rem 2rem 1.5rem 1.5rem;
+            padding: 2.2rem 1.8rem 2.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 20px rgba(20, 70, 80, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-area::before {
+            content: "";
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 160px;
+            height: 160px;
+            background: rgba(0, 150, 136, 0.07);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-area::after {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 90px;
+            height: 90px;
+            background: rgba(0, 122, 139, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b3b40;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #2c545b;
+            max-width: 600px;
+            margin-bottom: 1.6rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+        }
+        .hero-meta {
+            display: inline-block;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #166977;
+            border: 1px solid rgba(0,128,128,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .hero-meta i {
+            font-style: normal;
+            background: #00796b;
+            color: white;
+            border-radius: 20px;
+            padding: 0.1rem 0.7rem;
+            margin-left: 0.4rem;
+            font-size: 0.8rem;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.8rem;
+        }
+        @media (min-width: 540px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (min-width: 840px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 50, 60, 0.05);
+            border: 1px solid #e2edf0;
+            transition: transform 0.2s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 90, 100, 0.08);
+            border-color: #b3d4da;
+        }
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: #d8ecee;
+            width: 3rem;
+            height: 3rem;
+            line-height: 3rem;
+            text-align: center;
+            border-radius: 1rem;
+            color: #00695c;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f3f44;
+            margin: 0.5rem 0 0.5rem;
+        }
+        .card p {
+            color: #2e4750;
+            font-size: 0.95rem;
+            flex: 1;
+            margin-bottom: 0.7rem;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #e7f3f2;
+            color: #1a6b6b;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            align-self: flex-start;
+            border: 1px solid #c5dfe0;
+        }
+
+        /* 适合人群区块 (独立卡片组) */
+        .audience-section {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1.5rem 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #d7e5e8;
+            box-shadow: 0 4px 10px rgba(0, 60, 70, 0.03);
+        }
+        .audience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0a4047;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+        .audience-title span {
+            background: #b8d9dd;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.6rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #004d40;
+        }
+        .audience-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+        }
+        .audience-item {
+            background: #edf5f5;
+            border-radius: 2rem;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.95rem;
+            color: #144e54;
+            border: 1px solid #cde1e3;
+        }
+
+        /* 自然链接段落 & 延伸阅读 */
+        .link-paragraph {
+            background: #e7f1f2;
+            border-radius: 1.5rem;
+            padding: 1.8rem 1.6rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #00897b;
+        }
+        .link-paragraph p {
+            font-size: 1rem;
+            color: #153a40;
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+        .link-paragraph p:last-child {
+            margin-bottom: 0;
+        }
+        .link-paragraph a {
+            color: #00695c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #4f9a93;
+            transition: border-bottom 0.2s, background 0.2s;
+        }
+        .link-paragraph a:hover {
+            border-bottom: 2px solid #004d40;
+            background: #d0e9e5;
+            padding: 0.1rem 0.2rem;
+            border-radius: 4px;
+        }
+
+        /* 常见对照区 (FAQ 摘要) */
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin-bottom: 2.2rem;
+        }
+        @media (min-width: 600px) {
+            .faq-mini {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .faq-item {
+            background: #fafdfd;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #dbecee;
+        }
+        .faq-item h4 {
+            font-size: 1rem;
+            color: #11555e;
+            margin-bottom: 0.2rem;
+        }
+        .faq-item p {
+            font-size: 0.9rem;
+            color: #2b575f;
+        }
+
+        /* 提示/脚注 */
+        .note-line {
+            background: #f4fafb;
+            padding: 1rem 1.2rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #1b5a5a;
+            border: 1px solid #cbe2e2;
+            margin-top: 0.8rem;
+        }
+        .note-line a {
+            color: #00796b;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #cee2e5;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        /* 移动端微调 */
+        @media (max-width: 420px) {
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 主视觉 / 日常查询入口 -->
+    <div class="hero-area">
+        <div class="hero-title">🃏 德州扑克 · 日常参考</div>
+        <div class="hero-sub">从规则速查、术语对照到牌型概率，一份可以随手打开的卡片式说明页。</div>
+        <div class="hero-meta">
+            📋 整理版 · 持续补充
+            <i>v1.3</i>
+        </div>
+    </div>
+
+    <!-- 用途卡片网格：三个维度 -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">📖</div>
+            <h3>牌型速查</h3>
+            <p>皇家同花顺、四条、葫芦…… 按概率顺序排列，配简短说明，适合牌局间隙对照。</p>
+            <span class="card-tag">10 项牌型</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔎</div>
+            <h3>术语辨析</h3>
+            <p>摊牌、诈唬、底池赔率、位置优势等常见概念，用平实句子解释，方便新人阅读。</p>
+            <span class="card-tag">20+ 条目</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>概率备忘</h3>
+            <p>翻牌圈成牌概率、听牌赔率估算，以及常见翻前胜率对比，辅助理性决策。</p>
+            <span class="card-tag">数值表</span>
+        </div>
+    </div>
+
+    <!-- 适合人群 + 场景 -->
+    <div class="audience-section">
+        <div class="audience-title">
+            <span>👥</span> 适合人群
+        </div>
+        <div class="audience-grid">
+            <span class="audience-item">刚接触扑克的新手</span>
+            <span class="audience-item">希望巩固常识的业余玩家</span>
+            <span class="audience-item">需要快速查阅的牌局参与者</span>
+            <span class="audience-item">对策略感兴趣的阅读者</span>
+            <span class="audience-item">线上桌与家庭局皆可</span>
+        </div>
+        <div style="margin-top: 0.8rem; font-size: 0.9rem; color: #2a6269; padding-left: 0.2rem;">
+            ⏱ 场景举例：复盘时核对牌型、讨论时确认术语、计算底池赔率前快速参考。
+        </div>
+    </div>
+
+    <!-- 自然链接段落 —— 融入 "德州扑克" 链接 -->
+    <div class="link-paragraph">
+        <p>如果你正在寻找一个内容更系统、更新更及时的参考源，不妨将 <a href="https://webs-depu.com">德州扑克</a> 加入书签。该站持续整理牌桌常见问题、术语演变以及不同规则变体的说明，适合在自由局或线上平台之外延伸阅读。</p>
+        <p>另外，许多玩家也会把该站当作第二对照库——例如当纠结于“同花听牌跟注是否有利”时，先查一下赔率表再决策。</p>
+    </div>
+
+    <!-- FAQ 摘要 / 对照卡片 -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <h4>❓ 高牌与一对怎么比？</h4>
+            <p>按牌型强度：皇家同花顺 &gt; 同花顺 &gt; 四条 &gt; 葫芦 &gt; 同花 &gt; 顺子 &gt; 三条 &gt; 两对 &gt; 一对 &gt; 高牌。同等级则比最大牌点。</p>
+        </div>
+        <div class="faq-item">
+            <h4>❓ 位置优势指什么？</h4>
+            <p>指行动顺序靠后的玩家，能看到更多对手动作后再决策。按钮位（庄位）是每轮最有利的位置。</p>
+        </div>
+        <div class="faq-item">
+            <h4>❓ 诈唬频率有建议吗？</h4>
+            <p>无固定公式，但通常建议诈唬频率与价值下注保持一定比例，且根据对手弃牌倾向调整。</p>
+        </div>
+        <div class="faq-item">
+            <h4>❓ 翻前该用哪些牌入池？</h4>
+            <p>常见参考：高张同花连牌、大对子、结构好的同花连张。位置越靠后，入池范围可适当放宽。</p>
+        </div>
+    </div>
+
+    <!-- 提示 + 扩展链接 -->
+    <div class="note-line">
+        📌 本页为信息卡片式汇总，内容仅供日常参考。想深入了解规则与策略，推荐浏览 <a href="https://webs-depu.com">德州扑克</a> 中的专题文章与牌局分析。
+    </div>
+
+    <hr>
+    <div style="text-align: center; font-size: 0.8rem; color: #5b848b; padding-top: 0.6rem;">
+        页面内容保持平实、克制 · 适合移动端阅读 · 网格卡片布局
+    </div>
+
+</div>
+</body>
+</html>
